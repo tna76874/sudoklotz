@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f2a2e" />
+    <meta name="description" content="Sudoklotz – Block-Puzzle auf einem 9×9-Raster. Reihen, Spalten und 3×3-Quadrate füllen und räumen." />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>Sudoklotz</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <h1 class="logo">Sudo<span>klotz</span></h1>
+        <div class="scores">
+          <div class="score"><small>Punkte</small><strong id="score">0</strong></div>
+          <div class="score best"><small>Rekord</small><strong id="best">0</strong></div>
+        </div>
+        <button id="new-game" class="btn ghost" type="button" aria-label="Neues Spiel">Neu</button>
+      </header>
+
+      <section class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="Spielfeld 9 mal 9"></div>
+        <div id="toast" class="toast" aria-live="polite"></div>
+      </section>
+
+      <section id="tray" class="tray" aria-label="Verfügbare Klötze"></section>
+
+      <p class="hint">Ziehe die Klötze aufs Feld. Volle Reihen, Spalten und 3×3-Quadrate werden geräumt.</p>
+    </main>
+
+    <div id="gameover" class="overlay" hidden>
+      <div class="dialog">
+        <h2>Kein Platz mehr</h2>
+        <p>Punkte: <strong id="final-score">0</strong></p>
+        <p id="final-best" class="muted"></p>
+        <button id="again" class="btn" type="button">Nochmal</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "sudoklotz",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sudoklotz – ein Block-Puzzle auf einem 9×9-Raster: Klötze setzen, Reihen, Spalten und 3×3-Quadrate füllen.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "vite-plugin-pwa": "^0.21.0",
+    "vitest": "^2.1.0"
+  }
+}
