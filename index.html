@@ -17,6 +17,9 @@
           <div class="score"><small>Punkte</small><strong id="score">0</strong></div>
           <div class="score best"><small>Rekord</small><strong id="best">0</strong></div>
         </div>
+        <button id="open-colors" class="btn ghost icon" type="button" aria-label="Klotzfarbe wählen" title="Klotzfarbe">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.6-4-8.3-9-8.3Zm-5 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>
+        </button>
         <button id="new-game" class="btn ghost" type="button" aria-label="Neues Spiel">Neu</button>
       </header>
 
@@ -36,6 +39,21 @@
         <p>Punkte: <strong id="final-score">0</strong></p>
         <p id="final-best" class="muted"></p>
         <button id="again" class="btn" type="button">Nochmal</button>
+      </div>
+    </div>
+
+    <div id="colors" class="overlay" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="colors-title">
+        <h2 id="colors-title">Klotzfarbe</h2>
+        <div id="swatches" class="swatches" role="radiogroup" aria-label="Vorauswahl"></div>
+        <label class="custom-color">
+          <span>Eigene Farbe</span>
+          <input id="custom-color" type="color" value="#5b8fc7" />
+        </label>
+        <div class="color-preview" aria-hidden="true">
+          <div class="block"></div><div class="block"></div><div class="block"></div>
+        </div>
+        <button id="close-colors" class="btn" type="button">Fertig</button>
       </div>
     </div>
 

@@ -1,9 +1,11 @@
 import './style.css';
 import { Game, SIZE, idx, previewPlacement } from './game.js';
 import { shapeSize } from './pieces.js';
+import { DEFAULT_THEME, PRESETS, paletteFor, resolveTheme } from './themes.js';
 
 const STATE_KEY = 'sudoklotz:state';
 const BEST_KEY = 'sudoklotz:best';
+const THEME_KEY = 'sudoklotz:theme';
 
 const $ = (id) => document.getElementById(id);
 const boardEl = $('board');
@@ -29,6 +31,61 @@ const storage = {
     }
   },
 };
+
+// ---------- Klotzfarbe ----------
+
+const colorsEl = $('colors');
+const swatchesEl = $('swatches');
+const customColorEl = $('custom-color');
+let themeSetting = storage.get(THEME_KEY) || DEFAULT_THEME;
+
+function applyTheme(setting) {
+  themeSetting = setting;
+  const { block, hi, lo } = paletteFor(resolveTheme(setting));
+  const root = document.documentElement.style;
+  root.setProperty('--block', block);
+  root.setProperty('--block-hi', hi);
+  root.setProperty('--block-lo', lo);
+  customColorEl.value = block;
+  for (const el of swatchesEl.children) {
+    const active = el.dataset.theme === setting;
+    el.classList.toggle('active', active);
+    el.setAttribute('aria-checked', active);
+  }
+}
+
+function chooseTheme(setting) {
+  applyTheme(setting);
+  storage.set(THEME_KEY, setting);
+}
+
+for (const preset of PRESETS) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'swatch';
+  btn.dataset.theme = preset.id;
+  btn.title = preset.name;
+  btn.setAttribute('role', 'radio');
+  btn.setAttribute('aria-label', preset.name);
+  const { block, hi, lo } = paletteFor(preset.color);
+  btn.style.background = `linear-gradient(145deg, ${hi}, ${block} 45%, ${lo})`;
+  btn.addEventListener('click', () => chooseTheme(preset.id));
+  swatchesEl.appendChild(btn);
+}
+customColorEl.addEventListener('input', () => chooseTheme(customColorEl.value));
+
+$('open-colors').addEventListener('click', () => {
+  colorsEl.hidden = false;
+  (swatchesEl.querySelector('.active') || customColorEl).focus();
+});
+const closeColors = () => (colorsEl.hidden = true);
+$('close-colors').addEventListener('click', closeColors);
+colorsEl.addEventListener('click', (ev) => ev.target === colorsEl && closeColors());
+document.addEventListener('keydown', (ev) => ev.key === 'Escape' && closeColors());
+
+applyTheme(themeSetting);
+
+// ---------- Spiel ----------
 
 const game = new Game({ best: Number(storage.get(BEST_KEY)) || 0 });
 const saved = storage.get(STATE_KEY);

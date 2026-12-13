@@ -7,9 +7,9 @@
   --board-alt: #e6dccb;
   --line: #c9bca6;
   --line-strong: #8f7f66;
-  --block: #d9703c;
-  --block-hi: #ec9a6c;
-  --block-lo: #a94f24;
+  --block: #5b8fc7; /* wird per JS aus dem gewählten Theme gesetzt */
+  --block-hi: #8cb1d8;
+  --block-lo: #42678f;
   --accent: #f2b84b;
 
   --board-size: min(92vw, 30rem, calc(100svh - 17rem));
@@ -367,5 +367,84 @@ body {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ---------- Farbauswahl ---------- */
+
+.btn.icon {
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 2.75rem);
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.swatch {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+.swatch.active {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.swatch:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.custom-color {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.custom-color input {
+  width: 3rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  background: none;
+  cursor: pointer;
+}
+
+.color-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1.6rem);
+  grid-template-rows: 1.6rem;
+  gap: 3px;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 420px) {
+  .top {
+    gap: 0.4rem;
+  }
+  .logo {
+    font-size: 1.1rem;
+  }
+  .score {
+    min-width: 3.2rem;
+    padding: 0.2rem 0.4rem;
+  }
+  .top .btn {
+    padding: 0.45rem 0.6rem;
   }
 }

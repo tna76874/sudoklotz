@@ -8,6 +8,7 @@ Das Spiel endet, wenn keiner der angebotenen Klötze mehr passt.
 
 - Vanilla JS, gebaut mit [Vite](https://vite.dev)
 - PWA: installierbar, läuft offline (Service Worker via `vite-plugin-pwa`)
+- Klotzfarbe wählbar (8 Vorauswahlen + eigene Farbe, Standard: ruhiges Blau)
 - Spielstand und Rekord bleiben im `localStorage` erhalten
 - Eigener Name, eigene Grafik, eigener Code. Übernommen ist nur das Spielprinzip,
   das nicht geschützt ist.
@@ -53,6 +54,7 @@ und wird als `BASE_PATH` an Vite übergeben. Lokal: `make build BASE_PATH=/foo/`
 ```
 src/game.js        Spiellogik (ohne DOM, getestet)
 src/pieces.js      Klotzformen inkl. Drehungen/Spiegelungen
+src/themes.js      Farb-Vorauswahlen für die Klötze
 src/main.js        UI, Drag & Drop, Speichern
 src/style.css      Gestaltung
 tests/             Vitest
